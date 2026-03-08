@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Visita nuestra librería Books ORRAI en Huancayo. Av. Giraldez 123, a 10 minutos de la UPLA.">
+    <title>Ubicación - Books ORRAI</title>
+    <link rel="stylesheet" href="css/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header-hero">
+        <div class="header-top">
+            <div class="logo-container">
+                <i class="fa-solid fa-book-open" style="font-size: 3rem;"></i>
+                <h1 class="logo-text">Books ORRAI</h1>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="compra.html" class="header-login-btn" style="padding: 0.8rem 1.5rem;" title="Ver Carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+
+                <a href="login.html" class="header-login-btn">
+                    <i class="fa-solid fa-user"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="menu-container">
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nuestrahistoria.html">Historia</a></li>
+                    <li><a href="productos.html">Libros</a></li>
+                    <li><a href="mis-libros.html">Mis Libros</a></li>
+                    <li><a href="uubicacion.html" class="active">Ubicación</a></li>
+                    <li id="nav-registro"><a href="registross.html">Registro</a></li>
+                </ul>
+                <div class="search-wrapper">
+                    <form class="search-form">
+                        <input type="search" placeholder="Buscar libro..." aria-label="Buscar libro">
+                        <button type="submit" class="btn-search" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <h1 class="section-title">¿Dónde estamos?</h1>
+
+        <div class="location-card">
+            <div class="location-info">
+                <h3>Nuestra Librería</h3>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p><strong>Dirección:</strong> Av. Giraldez 123, Huancayo, Perú</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-map-pin"></i>
+                    <p><strong>Referencia:</strong> A 10 minutos de la UPLA</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <p><strong>Horario:</strong> Lunes a Sábado de 10:00 am – 8:00 pm</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p><strong>Teléfono:</strong> +51 999 888 777</p>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p><strong>Email:</strong> hola@booksorrai.com</p>
+                </div>
+                <p style="margin-top: 2rem; font-style: italic; color: var(--secondary-dark); font-size: 1.5rem;">
+                    "Ven a leer un rato en nuestra zona de café. ☕📚"
+                </p>
+            </div>
+
+            <div class="location-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.663607391853!2d-75.21187292596935!3d-12.066759642270272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x910e96456676c7c5%3A0x503843066273802c!2sAv.%20Giraldez%20123%2C%20Huancayo%2012001!5e0!3m2!1ses!2spe!4v1709582635421!5m2!1ses!2spe"
+                    width="100%" height="100%" style="border: 0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa de ubicación de Books ORRAI en Huancayo"></iframe>
+            </div>
+        </div>
+
+        <!-- Sección de cómo llegar -->
+        <section style="margin-top: 6rem;">
+            <h2 class="section-title">Cómo Llegar</h2>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-top: 3rem;">
+                <div
+                    style="background: var(--bg-light); padding: 2.5rem; box-shadow: var(--shadow); border-left: 4px solid var(--secondary-color);">
+                    <h3
+                        style="color: var(--primary-color); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                        <i class="fa-solid fa-car" style="color: var(--secondary-color);"></i>
+                        En Auto
+                    </h3>
+                    <p style="color: var(--text-muted); line-height: 1.8;">
+                        Estacionamiento disponible en la cuadra. Puedes llegar por la Av. Ferrocarril y tomar el desvío
+                        hacia Giraldez.
+                    </p>
+                </div>
+                <div
+                    style="background: var(--bg-light); padding: 2.5rem; box-shadow: var(--shadow); border-left: 4px solid var(--secondary-color);">
+                    <h3
+                        style="color: var(--primary-color); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                        <i class="fa-solid fa-bus" style="color: var(--secondary-color);"></i>
+                        En Transporte Público
+                    </h3>
+                    <p style="color: var(--text-muted); line-height: 1.8;">
+                        Toma cualquier combi que vaya hacia la Plaza Constitución y baja en la cuadra 1 de Giraldez.
+                    </p>
+                </div>
+                <div
+                    style="background: var(--bg-light); padding: 2.5rem; box-shadow: var(--shadow); border-left: 4px solid var(--secondary-color);">
+                    <h3
+                        style="color: var(--primary-color); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                        <i class="fa-solid fa-person-walking" style="color: var(--secondary-color);"></i>
+                        A Pie
+                    </h3>
+                    <p style="color: var(--text-muted); line-height: 1.8;">
+                        Si vienes desde la Plaza Huamanmarca, son aproximadamente 15 minutos caminando por la Av. Real.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Dirección: Huancayo - Perú</p>
+                <p>Email: hola@booksorrai.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="nuestrahistoria.html">Historia</a>
+                <a href="productos.html">Libros</a>
+                <a href="uubicacion.html">Ubicación</a>
+                <a href="registross.html">Registro</a>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="footer-social">
+                    <i class="fa-brands fa-facebook" aria-label="Facebook"></i>
+                    <i class="fa-brands fa-instagram" aria-label="Instagram"></i>
+                    <i class="fa-brands fa-youtube" aria-label="YouTube"></i>
+                    <i class="fa-brands fa-tiktok" aria-label="TikTok"></i>
+                </div>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 Books ORRAI. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

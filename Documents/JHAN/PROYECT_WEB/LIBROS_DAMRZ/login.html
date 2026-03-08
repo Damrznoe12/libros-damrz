@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Inicia sesión en Books ORRAI para acceder a tu biblioteca personal y continuar leyendo tus libros favoritos. Acceso rápido y seguro.">
+    <meta name="keywords" content="login Books ORRAI, iniciar sesión, acceso biblioteca digital, cuenta Books ORRAI">
+    <meta name="author" content="Books ORRAI">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.booksorrai.com/login.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.booksorrai.com/login.html">
+    <meta property="og:title" content="Iniciar Sesión - Books ORRAI">
+    <meta property="og:description" content="Accede a tu biblioteca personal en Books ORRAI">
+    <meta property="og:image" content="https://www.booksorrai.com/img/og-login.jpg">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:site_name" content="Books ORRAI">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Iniciar Sesión - Books ORRAI">
+    <meta name="twitter:description" content="Accede a tu biblioteca personal en Books ORRAI">
+    <meta name="twitter:image" content="https://www.booksorrai.com/img/twitter-login.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="css/Styles.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <title>Iniciar Sesión - Books ORRAI | Tu Biblioteca Digital</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        media="print" onload="this.media='all'">
+
+    <!-- Structured Data - WebPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Iniciar Sesión - Books ORRAI",
+      "description": "Página de inicio de sesión para acceder a tu biblioteca personal en Books ORRAI",
+      "url": "https://www.booksorrai.com/login.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Books ORRAI",
+        "url": "https://www.booksorrai.com"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://www.booksorrai.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Iniciar Sesión",
+            "item": "https://www.booksorrai.com/login.html"
+          }
+        ]
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link" style="position: absolute; left: -9999px; z-index: 999;">
+        Saltar al contenido principal
+    </a>
+
+    <header class="header-hero" role="banner">
+        <div class="header-top">
+            <div class="logo-container" onclick="window.location.href='index.html'" role="link" tabindex="0"
+                aria-label="Ir a página de inicio">
+                <i class="fa-solid fa-book-open" style="font-size: 3rem;" aria-hidden="true"></i>
+                <h1 class="logo-text">Books ORRAI</h1>
+            </div>
+        </div>
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <div class="menu-container">
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="contenedor center-layout" role="main">
+        <!-- Breadcrumbs for SEO -->
+        <nav aria-label="Breadcrumb" style="margin-bottom: 2rem; font-size: 1.4rem; color: #666;">
+            <ol style="list-style: none; padding: 0; display: flex; gap: 0.5rem;">
+                <li>
+                    <a href="index.html" style="color: var(--secondary-color); text-decoration: none;">
+                        <i class="fa-solid fa-home" aria-hidden="true"></i> Inicio
+                    </a>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">Iniciar Sesión</li>
+            </ol>
+        </nav>
+
+        <div class="form-box">
+            <h2>Bienvenido de nuevo</h2>
+            <p>Ingresa tus datos para continuar</p>
+
+            <form id="formLogin" aria-labelledby="login-heading" novalidate>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico <span aria-label="requerido">*</span></label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-envelope"
+                            style="position: absolute; left: 15px; top: 18px; color: #999; font-size: 1.6rem;"
+                            aria-hidden="true"></i>
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com"
+                            style="padding-left: 45px; padding-right: 45px;" required autocomplete="email"
+                            aria-required="true" aria-describedby="email-error" aria-invalid="false">
+                    </div>
+                    <span id="email-error" class="error-message" role="alert"
+                        style="display: none; color: #e74c3c; font-size: 1.2rem; margin-top: 0.5rem;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña <span aria-label="requerido">*</span></label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock"
+                            style="position: absolute; left: 15px; top: 18px; color: #999; font-size: 1.6rem;"
+                            aria-hidden="true"></i>
+                        <input type="password" id="password" name="password" placeholder="••••••••"
+                            style="padding-left: 45px; padding-right: 45px;" required autocomplete="current-password"
+                            oninput="mostrarIconoPassword('password', 'toggleLoginPassword')" aria-required="true"
+                            aria-describedby="password-error" aria-invalid="false">
+                        <button type="button" class="password-toggle" id="toggleLoginPassword"
+                            onclick="togglePassword('password', 'toggleLoginPassword')"
+                            aria-label="Mostrar u ocultar contraseña"
+                            style="background: none; border: none; cursor: pointer; position: absolute; right: 15px; top: 15px; padding: 0;">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span id="password-error" class="error-message" role="alert"
+                        style="display: none; color: #e74c3c; font-size: 1.2rem; margin-top: 0.5rem;"></span>
+                </div>
+
+                <button type="submit" class="btn-submit" aria-label="Iniciar sesión en tu cuenta">
+                    <i class="fa-solid fa-sign-in-alt" aria-hidden="true"></i> INGRESAR AHORA
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="margin-bottom: 0;">
+                    ¿No tienes cuenta?
+                    <a href="registross.html"
+                        style="color: var(--secondary-color); font-weight: bold; text-decoration: none;"
+                        aria-label="Ir a página de registro para crear una cuenta nueva">
+                        Crear cuenta gratis
+                    </a>
+                </p>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div
+                style="margin-top: 3rem; text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                <p
+                    style="margin: 0; color: #666; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-shield-halved" style="color: #27ae60;" aria-hidden="true"></i>
+                    Tu información está protegida y encriptada
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div style="text-align: center; padding: 1rem 0;">
+            <p style="margin-bottom: 1rem;">
+                <a href="nuestrahistoria.html" style="color: #fff; text-decoration: none; margin: 0 1rem;">Sobre
+                    Nosotros</a>
+                <a href="uubicacion.html" style="color: #fff; text-decoration: none; margin: 0 1rem;">Ubicación</a>
+                <a href="mailto:hola@booksorrai.com"
+                    style="color: #fff; text-decoration: none; margin: 0 1rem;">Contacto</a>
+            </p>
+        </div>
+        <p class="footer-copy">© 2025 Books ORRAI. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js" defer></script>
+
+    <!-- Performance monitoring (opcional) -->
+    <script>
+        // Log Core Web Vitals
+        if ('PerformanceObserver' in window) {
+            const observer = new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                    console.log(`${entry.name}: ${entry.value}`);
+                }
+            });
+            observer.observe({ entryTypes: ['largest-contentful-paint', 'first-input', 'layout-shift'] });
+        }
+    </script>
+</body>
+
+</html>

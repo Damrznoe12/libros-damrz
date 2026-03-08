@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestiona tu biblioteca personal en Books ORRAI.">
+    <title>Mi Biblioteca - Books ORRAI</title>
+    <link rel="stylesheet" href="css/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header-hero">
+        <div class="header-top">
+            <div class="logo-container">
+                <i class="fa-solid fa-book-open" style="font-size: 2.5rem;"></i>
+                <h1 class="logo-text">Books ORRAI</h1>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="compra.html" class="header-login-btn" style="padding: 0.8rem 1.5rem;" title="Ver Carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+
+                <a href="login.html" class="header-login-btn">
+                    <i class="fa-solid fa-user"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="menu-container">
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nuestrahistoria.html">Historia</a></li>
+                    <li><a href="productos.html">Libros</a></li>
+                    <li><a href="mis-libros.html" class="active">Mis Libros</a></li>
+                    <li><a href="uubicacion.html">Ubicación</a></li>
+                    <li id="nav-registro"><a href="registross.html">Registro</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem;">
+            <h1 class="section-title" style="margin: 0;">Mi Biblioteca Personal</h1>
+            <button onclick="window.GenerarInforme()" class="btn-submit"
+                style="width: auto; margin: 0; padding: 1.2rem 3rem; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-file-pdf"></i> Descargar Informe PDF
+            </button>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 5rem;">Tu Biblioteca Digital</h2>
+        <p style="text-align: center; margin-bottom: 3rem; font-size: 1.5rem; color: #666;">
+            Aquí aparecerán los libros que hayas agregado a tu colección.
+        </p>
+
+        <div class="books-grid">
+            <p style="grid-column: 1/-1; text-align: center; padding: 2rem;">
+                Cargando tu biblioteca...
+            </p>
+        </div>
+
+        <section style="margin-top: 5rem; margin-bottom: 3rem;">
+            <h2 class="section-title">Historial de Compras</h2>
+
+            <div id="historial-compras-container" style="max-width: 900px; margin: 0 auto;">
+                <p style="text-align: center; color: #666;">Cargando historial...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Dirección: Huancayo - Perú</p>
+                <p>Email: hola@booksorrai.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="nuestrahistoria.html">Sobre Nosotros</a>
+                <a href="productos.html">Libros</a>
+                <a href="uubicacion.html">Ubicación</a>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="footer-social">
+                    <i class="fa-brands fa-facebook" aria-label="Facebook"></i>
+                    <i class="fa-brands fa-instagram" aria-label="Instagram"></i>
+                    <i class="fa-brands fa-youtube" aria-label="YouTube"></i>
+                    <i class="fa-brands fa-tiktok" aria-label="TikTok"></i>
+                </div>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 Books ORRAI. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="visor-libro-overlay" class="visor-overlay" style="display: none;">
+        <div class="visor-card">
+
+            <div class="visor-header">
+                <div class="visor-titulo-container">
+                    <i class="fa-solid fa-book-open" style="color: var(--primary-color);"></i>
+                    <h3 id="visor-titulo-header" style="color: #fff; margin: 0;">Título del Libro</h3>
+                </div>
+                <button onclick="BibliotecaModule.cerrarLector()" class="btn-cerrar-visor" title="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="visor-body">
+                <aside class="visor-sidebar-left">
+                    <div class="portada-wrapper">
+                        <img id="visor-portada" src="" alt="Portada">
+                    </div>
+                    <div class="info-extra">
+                        <h4 id="visor-autor">Autor</h4>
+                        <p id="visor-genero">Género</p>
+                    </div>
+                </aside>
+
+                <main class="visor-main">
+                    <iframe id="visor-frame" src=""></iframe>
+                    <div id="visor-mensaje-error" style="display:none; text-align:center; color:#ccc;">
+                        <i class="fa-solid fa-file-pdf" style="font-size:3rem; margin-bottom:1rem; opacity:0.5;"></i>
+                        <p>No hay PDF disponible para este libro.</p>
+                    </div>
+                </main>
+
+                <aside class="visor-sidebar-right">
+                    <div class="sidebar-header-right">Tu Colección</div>
+                    <div id="lista-libros-lateral" class="lista-lateral"></div>
+                </aside>
+            </div>
+
+            <footer class="visor-footer">
+                <a id="btn-descargar-pdf" href="#" download class="btn-descargar-pdf">
+                    <i class="fa-solid fa-download"></i> Descargar Archivo
+                </a>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/GenerarBoleta.js"></script>
+    <script src="js/GenerarInforme.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finaliza tu compra en Books ORRAI.">
+    <title>Carrito de Compras - Books ORRAI</title>
+
+    <link rel="stylesheet" href="css/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header-hero" style="height: auto; padding-bottom: 2rem;">
+        <div class="header-top">
+            <div class="logo-container">
+                <i class="fa-solid fa-book-open" style="font-size: 3rem;"></i>
+                <h1 class="logo-text">Books ORRAI</h1>
+            </div>
+            <div>
+                <a href="productos.html" class="header-login-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Seguir Comprando
+                </a>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="menu-container">
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nuestrahistoria.html">Historia</a></li>
+                    <li><a href="productos.html">Libros</a></li>
+                    <li><a href="mis-libros.html">Mis Libros</a></li>
+                    <li><a href="uubicacion.html">Ubicación</a></li>
+                    <li id="nav-registro"><a href="registross.html">Registro</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <h1 class="section-title">Tu Carrito de Compras</h1>
+
+        <div id="mensaje-carrito-vacio" class="empty-cart-message" style="display: none;">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <p>Tu carrito está vacío.</p>
+            <a href="productos.html" class="btn-volver">Ir al catálogo</a>
+        </div>
+
+        <div id="contenedor-carrito" class="cart-layout">
+            <div class="cart-items-column">
+                <div id="lista-productos-carrito"></div>
+            </div>
+
+            <div class="cart-summary-column">
+                <div class="summary-card">
+                    <h2>RESUMEN DE COMPRA</h2>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">S/ 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>IGV (18%)</span>
+                        <span id="summary-igv">S/ 0.00</span>
+                    </div>
+                    <div class="summary-total-row">
+                        <span>Total</span>
+                        <span id="summary-total">S/ 0.00</span>
+                    </div>
+                    <button id="btn-finalizar-compra" class="btn-checkout" onclick="PaymentModule.abrirModal()">
+                        PAGAR AHORA <i class="fa-solid fa-credit-card"></i>
+                    </button>
+                    <div class="secure-payment">
+                        <i class="fa-solid fa-lock"></i> Pago 100% Seguro
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Dirección: Huancayo - Perú</p>
+                <p>Email: hola@booksorrai.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="nuestrahistoria.html">Sobre Nosotros</a>
+                <a href="productos.html">Libros</a>
+                <a href="uubicacion.html">Ubicación</a>
+                <a href="registross.html">Registro</a>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="footer-social">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                    <i class="fa-brands fa-tiktok"></i>
+                </div>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 Books ORRAI. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="modal-pago" class="modal-overlay">
+        <div class="modal-payment-container">
+            <button class="close-modal-btn" onclick="PaymentModule.cerrarModal()">&times;</button>
+            <div class="payment-grid">
+                <div class="payment-details">
+                    <h2><i class="fa-solid fa-truck-fast"></i> Envío y Pago</h2>
+                    <form id="form-pago" onsubmit="event.preventDefault(); PaymentModule.procesarPago();">
+                        <div class="input-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="pago-nombre" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Dirección</label>
+                            <input type="text" id="pago-direccion" placeholder="Av. Giraldez 123" required>
+                        </div>
+
+                        <h3 style="margin-top:1.5rem; font-size:1.4rem;">Método de Pago</h3>
+                        <div class="payment-methods">
+                            <div class="method-option active" onclick="PaymentModule.cambiarMetodo('tarjeta', this)">
+                                <i class="fa-brands fa-cc-visa"></i> Tarjeta
+                            </div>
+                            <div class="method-option" onclick="PaymentModule.cambiarMetodo('paypal', this)">
+                                <i class="fa-brands fa-paypal"></i> PayPal
+                            </div>
+                        </div>
+
+                        <div class="payment-footer">
+                            <div class="total-display">
+                                <span>Total:</span>
+                                <span id="modal-total-amount">S/ 0.00</span>
+                            </div>
+                            <button type="submit" class="btn-pay-now">CONFIRMAR PAGO <i
+                                    class="fa-solid fa-lock"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-visual-section">
+
+                    <div class="credit-card-visual" id="visual-card-element">
+                        <div class="card-logo">
+                            <i class="fa-brands fa-cc-visa" style="font-size: 3rem; color: #fff;"></i>
+                        </div>
+                        <div class="card-number">1234 5678 8765 4321</div>
+                        <div class="card-meta">
+                            <div class="card-holder">
+                                <label>TITULAR</label>
+                                <span id="card-holder-name">NOMBRE USUARIO</span>
+                            </div>
+                            <div class="card-expiry">
+                                <label>EXPIRA</label>
+                                <span>12/28</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="card-inputs-container">
+                        <div class="input-group" style="margin-top: 1rem;">
+                            <label style="color: #fff;">Número de Tarjeta</label>
+                            <input type="text" placeholder="0000 0000 0000 0000" class="dark-input" maxlength="19">
+                        </div>
+                        <div class="row-inputs">
+                            <div class="input-group">
+                                <label style="color: #fff;">Expira (MM/AA)</label>
+                                <input type="text" placeholder="MM/AA" class="dark-input" maxlength="5">
+                            </div>
+                            <div class="input-group">
+                                <label style="color: #fff;">CVV</label>
+                                <input type="text" placeholder="123" class="dark-input" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-preview-carousel">
+                        <h3
+                            style="color:#cba135; font-size:1.4rem; margin-bottom:1rem; text-align:center; border-top:1px solid rgba(255,255,255,0.2); padding-top:1rem;">
+                            Tu Pedido
+                        </h3>
+                        <div class="carousel-container">
+                            <button class="carousel-btn prev"
+                                onclick="PaymentModule.moverCarrusel(-1)">&#10094;</button>
+                            <div class="carousel-track-container">
+                                <div class="carousel-track" id="modal-carousel-track">
+                                </div>
+                            </div>
+                            <button class="carousel-btn next" onclick="PaymentModule.moverCarrusel(1)">&#10095;</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/GenerarBoleta.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.CartModule) CartModule.renderizarCarrito();
+        });
+    </script>
+</body>
+
+</html>

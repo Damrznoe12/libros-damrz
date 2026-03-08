@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administración de Books ORRAI.">
+    <title>Panel Administrador - Books ORRAI</title>
+    <link rel="stylesheet" href="css/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header-hero">
+        <div class="header-top">
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-shield-halved" style="font-size: 2.5rem;"></i>
+                <h1 class="logo-text">Panel Administrador</h1>
+            </div>
+                <span id="nombreUsuarioHeader"
+                    style="color: var(--secondary-color); font-weight: 600; font-size: 1.4rem;">
+                    ADMINISTRADOR
+                </span>
+                <a href="#" onclick="cerrarSesion()" class="header-login-btn">CERRAR SESIÓN </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <div class="admin-container">
+            <aside class="sidebar">
+                <h3 class="sidebar-title"><i class="fa-solid fa-bars"></i> Menú</h3>
+                <ul class="menu-admin">
+                    <li>
+                        <button class="active" onclick="cambiarSeccion('dashboard', this)">
+                            <i class="fa-solid fa-house"></i> Dashboard
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="cambiarSeccion('usuarios', this)">
+                            <i class="fa-solid fa-users"></i> Usuarios
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="cambiarSeccion('inventario', this)">
+                            <i class="fa-solid fa-book"></i> Inventario
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="cambiarSeccion('generos', this)">
+                            <i class="fa-solid fa-tags"></i> Géneros
+                        </button>
+                    </li>
+                </ul>
+                <hr style="border: 0; border-top: 1px solid #333; margin: 2rem 0;">
+                <ul class="menu-admin">
+                    <li>
+                        <button onclick="window.location.href='index.html'" style="color: #999;">
+                            <i class="fa-solid fa-globe"></i> Ir al Sitio Web
+                        </button>
+                    </li>
+                </ul>
+            </aside>
+
+            <div class="content-area">
+
+                <section id="section-dashboard" class="section-panel active">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-chart-line"></i> Resumen del Negocio</h2>
+                    </div>
+
+                    <div class="dashboard-cards">
+                        <div class="stat-card" style="border-bottom: 4px solid #2ecc71;">
+                            <i class="fa-solid fa-sack-dollar" style="color: #2ecc71;"></i>
+                            <div class="stat-number" id="dashIngresos">S/ 0.00</div>
+                            <div class="stat-label">Ingresos Totales</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <div class="stat-number" id="dashVentas">0</div>
+                            <div class="stat-label">Libros Vendidos</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <i class="fa-solid fa-users"></i>
+                            <div class="stat-number" id="totalUsuarios">0</div>
+                            <div class="stat-label">Usuarios Registrados</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <i class="fa-solid fa-book"></i>
+                            <div class="stat-number" id="totalLibros">0</div>
+                            <div class="stat-label">Catálogo Actual</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 4rem;">
+                        <h3 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Últimas Ventas Realizadas
+                        </h3>
+                        <div class="data-box">
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Venta</th>
+                                            <th>Cliente</th>
+                                            <th>Fecha</th>
+                                            <th>Monto Total</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-ventas-recientes">
+                                        <tr>
+                                            <td colspan="5" style="text-align:center">Cargando ventas...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section-usuarios" class="section-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-users"></i> Gestión de Usuarios</h2>
+                        <button class="btn-submit" onclick="abrirModalUsuario()"
+                            style="width: auto; margin: 0; padding: 1rem 2rem;">
+                            <i class="fa-solid fa-user-plus"></i> Nuevo Usuario
+                        </button>
+                    </div>
+                    <div class="data-box">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>Rol</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-usuarios-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section-inventario" class="section-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-book"></i> Inventario de Libros</h2>
+                        <button class="btn-submit" onclick="abrirModal()"
+                            style="width: auto; margin: 0; padding: 1rem 2rem;">
+                            <i class="fa-solid fa-plus"></i> Agregar Libro
+                        </button>
+                    </div>
+
+                    <div
+                        style="background: var(--bg-light); padding: 1.5rem; margin-bottom: 2rem; border: 1px solid var(--border-color); display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <label for="filtroGeneroAdmin" style="margin: 0; font-size: 1.4rem; font-weight: 600;">
+                            Filtrar por Género:
+                        </label>
+                        <select id="filtroGeneroAdmin" onchange="filtrarTablaAdmin()"
+                            style="width: auto; margin: 0; padding: 0.8rem; min-width: 200px;">
+                            <option value="">Todos los Géneros</option>
+                        </select>
+                    </div>
+
+                    <div class="data-box">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Portada</th>
+                                        <th>Título</th>
+                                        <th>Autor</th>
+                                        <th>Género</th>
+                                        <th>Precio</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-libros-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section-generos" class="section-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-tags"></i> Gestión de Géneros</h2>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <input type="text" id="nuevoGeneroInput" placeholder="Nuevo género..."
+                                style="margin: 0; padding: 0.8rem; width: 200px; border: 1px solid #ccc;">
+                            <button class="btn-submit" onclick="agregarNuevoGenero()"
+                                style="width: auto; margin: 0; padding: 0.8rem 1.5rem;">
+                                <i class="fa-solid fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="data-box" style="max-width: 600px;">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th style="width: 100px;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-generos-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="modalLibro" class="modal-overlay">
+        <div class="modal-content-custom">
+            <button class="close-btn-custom" onclick="cerrarModal()">&times;</button>
+            <h2 id="tituloModal" style="color: var(--primary-color); margin-bottom: 1rem;">Agregar Nuevo Libro</h2>
+
+            <form id="formLibro">
+                <input type="hidden" id="libroId">
+
+                <div>
+                    <label for="libroTitulo">Título</label>
+                    <input type="text" id="libroTitulo" required placeholder="Ej: Cien Años de Soledad">
+                </div>
+                <div>
+                    <label for="libroAutor">Autor</label>
+                    <input type="text" id="libroAutor" required placeholder="Ej: Gabriel García Márquez">
+                </div>
+                <div>
+                    <label for="libroPrecio">Precio (S/)</label>
+                    <input type="number" id="libroPrecio" required step="0.01" min="0" placeholder="0.00">
+                </div>
+                <div>
+                    <label for="libroGenero">Género</label>
+                    <select id="libroGenero" required>
+                        <option value="">Cargando géneros...</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 20px; text-align: center;">
+                    <label style="display:block; margin-bottom: 10px; font-weight:600; text-align: left;">Imagen de
+                        Portada (opcional)</label>
+
+                    <label for="libroImg" class="custom-image-upload">
+                        <img id="imgPreview" src="img/Img_PorDefecto.png" alt="Vista Previa">
+                        <div class="upload-overlay">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Cambiar Portada</span>
+                        </div>
+                    </label>
+
+                    <input type="file" id="libroImg" accept="image/jpeg,image/png,image/jpg,image/webp"
+                        onchange="previsualizarImagen(this)" hidden>
+                    <small style="color: #666; display: block; margin-top: 10px;">Formatos: JPG, PNG, WEBP (Máx
+                        5MB)</small>
+                </div>
+
+                <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                    <label style="display:block; margin-bottom: 10px; font-weight:600;">Archivo PDF del Libro
+                        (Opcional)</label>
+
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                        <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="tipoPdf" value="archivo" checked
+                                onchange="togglePdfInput('archivo')">
+                            Subir Archivo
+                        </label>
+                        <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                            <input type="radio" name="tipoPdf" value="link" onchange="togglePdfInput('link')">
+                            Enlace / URL Externa
+                        </label>
+                    </div>
+
+                    <div id="inputPdfArchivo">
+                        <input type="hidden" id="pdfActual">
+                        <button type="button" class="btn-submit" onclick="document.getElementById('libroPdf').click()"
+                            style="width: 100%; margin: 0; display: flex; justify-content: center; align-items: center; gap: 10px; background-color: #6c757d;">
+                            <i class="fa-solid fa-file-arrow-up"></i> Seleccionar PDF de PC
+                        </button>
+                        <input type="file" id="libroPdf" accept=".pdf" hidden
+                            onchange="document.getElementById('pdfName').textContent = this.files[0] ? this.files[0].name : 'Sin archivo seleccionado'; document.getElementById('pdfName').style.color='#000'">
+                    </div>
+
+                    <div id="inputPdfLink" style="display: none;">
+                        <input type="url" id="libroPdfUrl" placeholder="https://ejemplo.com/mi-libro.pdf"
+                            style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+
+                    <p id="pdfName" style="margin-top: 10px; font-size: 0.9rem; text-align: center; color: #666;">
+                        Sin archivo o enlace seleccionado
+                    </p>
+                </div>
+
+                <button type="submit" class="btn-submit" style="margin-top: 20px;">
+                    <i class="fa-solid fa-save"></i> Guardar Libro
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalUsuario" class="modal-overlay">
+        <div class="modal-content-custom">
+            <button class="close-btn-custom" onclick="cerrarModalUsuario()">&times;</button>
+            <h2 id="tituloModalUsuario" style="color: var(--primary-color); margin-bottom: 1rem;">Crear Nuevo Usuario
+            </h2>
+            <form id="formNuevoUsuario">
+                <input type="hidden" id="editUserId">
+                <div>
+                    <label for="newUserName">Nombre</label>
+                    <input type="text" id="newUserName" required placeholder="Nombre completo">
+                </div>
+                <div>
+                    <label for="newUserEmail">Email</label>
+                    <input type="email" id="newUserEmail" required placeholder="correo@ejemplo.com">
+                </div>
+                <div>
+                    <label for="newUserPass">Contraseña</label>
+                    <input type="password" id="newUserPass" required placeholder="Contraseña">
+                </div>
+                <div>
+                    <label for="newUserRol">Rol</label>
+                    <select id="newUserRol">
+                        <option value="usuario">Usuario (Lector)</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Crear Usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

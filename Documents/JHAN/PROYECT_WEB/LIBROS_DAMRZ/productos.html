@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explora nuestro catálogo completo de libros en Books ORRAI. Filtra por género y autor.">
+    <title>Catálogo de Libros - Books ORRAI</title>
+    <link rel="stylesheet" href="css/Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <header class="header-hero">
+        <div class="header-top">
+            <div class="logo-container">
+                <i class="fa-solid fa-book-open" style="font-size: 3rem;"></i>
+                <h1 class="logo-text">Books ORRAI</h1>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="compra.html" class="header-login-btn" style="padding: 0.8rem 1.5rem;" title="Ver Carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+
+                <a href="login.html" class="header-login-btn">
+                    <i class="fa-solid fa-user"></i> Iniciar Sesión
+                </a>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="menu-container">
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nuestrahistoria.html">Historia</a></li>
+                    <li><a href="productos.html" class="active">Libros</a></li>
+                    <li><a href="mis-libros.html">Mis Libros</a></li>
+                    <li><a href="uubicacion.html">Ubicación</a></li>
+                    <li id="nav-registro"><a href="registross.html">Registro</a></li>
+                </ul>
+                <div class="search-wrapper">
+                    <form class="search-form">
+                        <input type="search" placeholder="Buscar libro..." aria-label="Buscar libro">
+                        <button type="submit" class="btn-search" aria-label="Buscar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <h1 class="section-title">Nuestros Libros</h1>
+
+        <div style="display: flex; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; align-items: center;">
+            <div style="flex: 1; min-width: 200px;">
+                <label for="filtro-genero" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
+                    Filtrar por Género:
+                </label>
+                <select id="filtro-genero" class="form-select"
+                    style="width: 100%; padding: 1rem; font-size: 1.4rem; border: 1px solid #ccc;">
+                    <option value="">Todos los Géneros</option>
+                </select>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <label for="filtro-autor" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">
+                    Filtrar por Autor:
+                </label>
+                <select id="filtro-autor" class="form-select"
+                    style="width: 100%; padding: 1rem; font-size: 1.4rem; border: 1px solid #ccc;">
+                    <option value="">Todos los Autores</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="loading-libros" style="text-align: center; padding: 3rem; font-size: 1.6rem; color: #666;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <p>Cargando libros...</p>
+        </div>
+
+        <div class="books-grid" style="display: none;"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Dirección: Huancayo - Perú</p>
+                <p>Email: hola@booksorrai.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="nuestrahistoria.html">Sobre Nosotros</a>
+                <a href="productos.html">Libros</a>
+                <a href="uubicacion.html">Ubicación</a>
+                <a href="registross.html">Registro</a>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="footer-social">
+                    <i class="fa-brands fa-facebook" aria-label="Facebook"></i>
+                    <i class="fa-brands fa-instagram" aria-label="Instagram"></i>
+                    <i class="fa-brands fa-youtube" aria-label="YouTube"></i>
+                    <i class="fa-brands fa-tiktok" aria-label="TikTok"></i>
+                </div>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 Books ORRAI. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/GenerarBoleta.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
